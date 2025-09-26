@@ -509,3 +509,4 @@ const styles = StyleSheet.create({
 });
 
 export default EmailAuthScreen;
+// Email-based authentication with verification
