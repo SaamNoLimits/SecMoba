@@ -474,3 +474,4 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
 });
+// Device security scanning with comprehensive checks
