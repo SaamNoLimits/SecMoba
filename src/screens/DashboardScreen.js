@@ -268,3 +268,4 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 });
+// Security dashboard with real-time monitoring
