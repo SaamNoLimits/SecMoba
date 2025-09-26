@@ -440,3 +440,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+// User settings and app configuration
