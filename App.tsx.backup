@@ -1,0 +1,128 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { StatusBar } from 'expo-status-bar';
+import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
+
+// Auth
+import { AuthProvider, useAuth } from './src/context/AuthContext';
+import AuthScreen from './src/screens/AuthScreen';
+
+// Import screens
+import DashboardScreen from './src/screens/DashboardScreen';
+import ScanScreen from './src/screens/ScanScreen';
+import PasswordScreen from './src/screens/PasswordScreen';
+import PermissionsScreen from './src/screens/PermissionsScreen';
+import SettingsScreen from './src/screens/SettingsScreen';
+
+const Tab = createBottomTabNavigator();
+
+const AppNavigator: React.FC = () => {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#2196F3" />
+      </View>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <AuthScreen />;
+  }
+
+  return (
+    <NavigationContainer>
+      <StatusBar style="light" backgroundColor="#1a1a2e" />
+      <Tab.Navigator
+        screenOptions={({ route }) => ({
+          tabBarIcon: ({ focused, color, size }) => {
+            let iconName: keyof typeof Ionicons.glyphMap;
+
+            if (route.name === 'Dashboard') {
+              iconName = focused ? 'shield-checkmark' : 'shield-checkmark-outline';
+            } else if (route.name === 'Scan') {
+              iconName = focused ? 'scan' : 'scan-outline';
+            } else if (route.name === 'Passwords') {
+              iconName = focused ? 'key' : 'key-outline';
+            } else if (route.name === 'Permissions') {
+              iconName = focused ? 'lock-closed' : 'lock-closed-outline';
+            } else if (route.name === 'Settings') {
+              iconName = focused ? 'settings' : 'settings-outline';
+            } else {
+              iconName = 'help-outline';
+            }
+
+            return <Ionicons name={iconName} size={size} color={color} />;
+          },
+          tabBarActiveTintColor: '#16213e',
+          tabBarInactiveTintColor: '#8e8e93',
+          tabBarStyle: {
+            backgroundColor: '#ffffff',
+            borderTopColor: '#e1e1e1',
+            paddingBottom: 5,
+            paddingTop: 5,
+            height: 60,
+          },
+          headerStyle: {
+            backgroundColor: '#1a1a2e',
+          },
+          headerTintColor: '#ffffff',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+          },
+        })}
+      >
+        <Tab.Screen 
+          name="Dashboard" 
+          component={DashboardScreen}
+          options={{ title: 'Security Dashboard' }}
+        />
+        <Tab.Screen 
+          name="Scan" 
+          component={ScanScreen}
+          options={{ title: 'Device Scan' }}
+        />
+        <Tab.Screen 
+          name="Passwords" 
+          component={PasswordScreen}
+          options={{ title: 'Password Audit' }}
+        />
+        <Tab.Screen 
+          name="Permissions" 
+          component={PermissionsScreen}
+          options={{ title: 'App Permissions' }}
+        />
+        <Tab.Screen 
+          name="Settings" 
+          component={SettingsScreen}
+          options={{ title: 'Settings' }}
+        />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <SafeAreaProvider>
+      <AuthProvider>
+        <AppNavigator />
+      </AuthProvider>
+    </SafeAreaProvider>
+  );
+};
+
+const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#f5f5f5',
+  },
+});
+
+export default App;
