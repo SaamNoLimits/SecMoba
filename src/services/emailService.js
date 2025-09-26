@@ -230,3 +230,4 @@ export const resendVerificationEmail = async (email, name) => {
   // Send new verification email
   return await sendVerificationEmail(email, name);
 };
+// EmailJS integration for real email sending
