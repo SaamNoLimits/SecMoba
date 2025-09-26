@@ -348,3 +348,4 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
 });
+// Main application entry point with navigation
