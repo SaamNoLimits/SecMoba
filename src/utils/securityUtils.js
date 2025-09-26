@@ -152,3 +152,4 @@ export const getSecurityRecommendations = (score) => {
 
   return recommendations;
 };
+// Security utility functions and algorithms
