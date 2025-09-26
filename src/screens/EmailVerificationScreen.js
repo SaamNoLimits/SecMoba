@@ -403,3 +403,4 @@ const styles = StyleSheet.create({
 });
 
 export default EmailVerificationScreen;
+// Email verification with timer and resend functionality
