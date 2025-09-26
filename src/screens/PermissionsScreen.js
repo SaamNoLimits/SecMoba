@@ -572,3 +572,4 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+// App permissions review and privacy analysis
