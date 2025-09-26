@@ -138,3 +138,46 @@ For questions or support, please contact the development team.
 ---
 
 **Built with ❤️ for your digital security**
+
+## 🚀 Quick Start
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+
+# Run on specific platform
+npm run android
+npm run ios
+npm run web
+```
+
+## 📱 Features
+
+- **Email Authentication**: Secure sign-up and sign-in with email verification
+- **Device Security Scanning**: Comprehensive security analysis
+- **Password Auditing**: Strength analysis and recommendations
+- **Permissions Review**: Privacy-focused app permissions analysis
+- **Real-time Dashboard**: Security score and monitoring
+- **Offline Support**: Core functionality works offline
+
+## 🔧 Configuration
+
+See [EMAIL_SETUP.md](EMAIL_SETUP.md) for email service configuration.
+
+## 📖 Documentation
+
+- [API Documentation](docs/API.md)
+- [Deployment Guide](DEPLOYMENT.md)
+- [Security Policy](SECURITY.md)
+- [Contributing Guide](CONTRIBUTING.md)
+
+## 🤝 Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## 📄 License
+
+This project is licensed under the MIT License - see [LICENSE](LICENSE) for details.
